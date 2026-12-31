@@ -328,20 +328,21 @@ export class ECRDeployer {
       this.getDockerTags({ noArch: true }),
       loginToECR({ awsConfig }),
     ])
+    // The per-arch tags may themselves be image indexes (e.g. when BuildKit adds
+    // provenance attestations), which `docker manifest create` rejects with
+    // "is a manifest list".  `imagetools create` accepts them, and also pushes.
     await spawn(
       'docker',
       [
-        'manifest',
+        'buildx',
+        'imagetools',
         'create',
-        '--amend',
+        '--tag',
         `${ecrHost}/${commitHash}`,
         ...architectures.map((arch) => `${ecrHost}/${commitHash}-${arch}`),
       ],
       { stdio: 'inherit' }
     )
-    await spawn('docker', ['manifest', 'push', `${ecrHost}/${commitHash}`], {
-      stdio: 'inherit',
-    })
   }
 
   async release() {
