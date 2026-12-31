@@ -25,12 +25,12 @@
   },
   "homepage": "https://github.com/jcoreio/aws-ecr-utils#readme",
   "devDependencies": {
-    "@jcoreio/toolchain": "^6.0.5",
-    "@jcoreio/toolchain-circle": "^6.0.5",
-    "@jcoreio/toolchain-esnext": "^6.0.5",
-    "@jcoreio/toolchain-mocha": "^6.0.5",
-    "@jcoreio/toolchain-semantic-release": "^6.0.5",
-    "@jcoreio/toolchain-typescript": "^6.0.5",
+    "@jcoreio/toolchain": "^6.0.9",
+    "@jcoreio/toolchain-circle": "^6.0.9",
+    "@jcoreio/toolchain-esnext": "^6.0.9",
+    "@jcoreio/toolchain-mocha": "^6.0.9",
+    "@jcoreio/toolchain-semantic-release": "^6.0.9",
+    "@jcoreio/toolchain-typescript": "^6.0.9",
     "@types/chai": "^4.3.5",
     "@types/inquirer": "^8.2.10",
     "@types/mocha": "^10.0.1",
@@ -83,6 +83,6 @@
   },
   "packageManager": "pnpm@10.6.5",
   "@jcoreio/toolchain": {
-    "migratedVersion": "6.0.5"
+    "migratedVersion": "6.0.9"
   }
 }
